@@ -6,7 +6,11 @@ require_once('../_helpers/strip.php');
 $variable = strlen($_GET['variable']) > 0 ? $_GET['variable'] : 'empty';
 $empty = 'No variable given';
 
-// pass the variable name into an eval block, making it
-// vulnerable to Remote Code Execution (rce). This RCE
-// is NOT blind.
-eval('echo $' . $variable . ';');
+// use a whitelist of allowed variable names to prevent code injection
+$allowed_variables = ['empty'];
+
+if (in_array($variable, $allowed_variables, true)) {
+    echo $$variable;
+} else {
+    echo 'Invalid variable name';
+}
